@@ -6,6 +6,8 @@ cells. Nothing in the file says where a bin is; that has to be worked out from
 its number. This plugin does that, so GDAL can use the table as a vector layer
 or as a raster.
 
+One of the [gdal-plugins](https://github.com/mdsumner/osgeo-upstream/tree/main/gdal-plugins) family.
+
 Status: discussion piece and first pilot. It works for one format; whether and
 how it should grow, to other tables, other global grids or other ragged data,
 is open. See [DISCUSSION.md](DISCUSSION.md); ideas are welcome as

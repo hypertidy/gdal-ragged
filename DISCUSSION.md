@@ -90,6 +90,4 @@ probably two projects.
 - [Integerized Sinusoidal Binning Scheme for Level 3 Data](https://hypertidy.github.io/L3bin/articles/l3bins.html)
   (NASA OBPG, archived copy) and the
   [L3bin](https://github.com/hypertidy/L3bin) R package
-- Sister plugins: [gdal-burn](https://github.com/hypertidy/gdal-burn),
-  [gdal-blockinfo](https://github.com/hypertidy/gdal-blockinfo),
-  [gdal-uvwarp](https://github.com/hypertidy/gdal-uvwarp)
+- Sister plugins: the [gdal-plugins](https://github.com/mdsumner/osgeo-upstream/tree/main/gdal-plugins) home page
