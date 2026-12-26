@@ -82,7 +82,11 @@ L3BinLayer::L3BinLayer(L3BinFile &file, GDALDataset *poDS,
     {
         OGRGeomFieldDefn oGeom(
             "", eGeometry == Geometry::Point ? wkbPoint : wkbPolygon);
-        oGeom.SetSpatialRef(poDS->GetSpatialRef());
+        // A reference-counted copy, as features and clones of the definition
+        // can outlive the dataset's own.
+        auto poSRS = new OGRSpatialReference(*poDS->GetSpatialRef());
+        oGeom.SetSpatialRef(poSRS);
+        poSRS->Release();
         m_poDefn->AddGeomFieldDefn(&oGeom);
     }
     const auto add = [this](const std::string &osField, OGRFieldType eType,

@@ -267,7 +267,8 @@ GDALDataset *L3BinDataset::Open(GDALOpenInfo *poOpenInfo)
     poDS->SetDescription(poOpenInfo->pszFilename);
     poDS->m_srs.SetAxisMappingStrategy(OAMS_TRADITIONAL_GIS_ORDER);
     poDS->m_srs.importFromEPSG(4326);
-    poDS->SetMetadata(file.Metadata().List());
+    CPLStringList aosMetadata(file.Metadata());  // GDAL 3.12 wants it mutable
+    poDS->SetMetadata(aosMetadata.List());
     poDS->m_sums.resize(file.Products().size());
 
     const int nKinds =
