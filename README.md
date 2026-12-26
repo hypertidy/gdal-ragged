@@ -1,13 +1,15 @@
 # gdal-ragged
 
-A GDAL plugin for ragged arrays that are really rasters: tables of *cell
-number plus values*, on global grids whose latitude rows each have their own
-number of cells. Nothing in such a file says where a cell is; that has to be
-worked out from its number. This plugin does that, so GDAL can use the table as
-a vector layer or as a raster.
+A GDAL plugin for NASA's ocean colour level 3 bins: tables of *bin number plus
+values*, on a global grid whose latitude rows each have their own number of
+cells. Nothing in the file says where a bin is; that has to be worked out from
+its number. This plugin does that, so GDAL can use the table as a vector layer
+or as a raster.
 
-Status: scaffold. The first (and only) format is NASA's ocean colour level 3
-bins. Names and options will change.
+Status: discussion piece and first pilot. It works for one format; whether and
+how it should grow, to other tables, other global grids or other ragged data,
+is open. See [DISCUSSION.md](DISCUSSION.md); ideas are welcome as
+[issues](https://github.com/hypertidy/gdal-ragged/issues).
 
 ## The L3BIN driver
 
@@ -101,9 +103,9 @@ cxx-compiler`.
 - `gdal driver l3bin grid`: many files summed straight onto a target grid,
   without making features.
 - Arrow batches straight from the columns, for Python and R.
-- Other sources of the same shape: Parquet tables keyed by bin number, reduced
-  Gaussian grids (unequal row heights), HEALPix in ring order.
 - Band-ratio products such as chlorophyll, worked out after the sums.
+
+Anything beyond L3 bins is for the [discussion](DISCUSSION.md).
 
 ## Provenance
 
