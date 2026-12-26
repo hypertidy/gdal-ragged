@@ -39,7 +39,7 @@ class L3BinDataset final : public GDALDataset
     {
         return i == 0 ? m_poLayer.get() : nullptr;
     }
-    bool TestCapability(const char *) const override { return false; }
+    Capability TestCapability(const char *) const override { return false; }
     const OGRSpatialReference *GetSpatialRef() const override { return &m_srs; }
     CPLErr GetGeoTransform(GDALGeoTransform &gt) const override;
 

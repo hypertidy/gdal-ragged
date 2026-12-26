@@ -5,8 +5,14 @@
 
 #include "ogrsf_frmts.h"
 
+#include <utility>
+
 namespace ragged
 {
+
+// What TestCapability() returns: int up to GDAL 3.13, bool from 3.14.
+using Capability =
+    decltype(std::declval<const GDALDataset &>().TestCapability(""));
 
 enum class Geometry
 {

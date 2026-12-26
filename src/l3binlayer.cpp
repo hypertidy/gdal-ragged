@@ -37,7 +37,7 @@ class L3BinLayer final : public OGRLayer,
     GIntBig GetFeatureCount(int bForce) override;
     OGRErr IGetExtent(int iGeomField, OGREnvelope *psExtent,
                       bool bForce) override;
-    bool TestCapability(const char *pszCap) const override;
+    Capability TestCapability(const char *pszCap) const override;
     GDALDataset *GetDataset() override { return m_poDS; }
 
     using OGRLayer::GetLayerDefn;
@@ -321,7 +321,7 @@ OGRErr L3BinLayer::IGetExtent(int, OGREnvelope *psExtent, bool bForce)
     return OGRERR_NONE;
 }
 
-bool L3BinLayer::TestCapability(const char *pszCap) const
+Capability L3BinLayer::TestCapability(const char *pszCap) const
 {
     if (EQUAL(pszCap, OLCFastFeatureCount) ||
         EQUAL(pszCap, OLCFastSetNextByIndex))
