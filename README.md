@@ -56,6 +56,29 @@ gdal_rasterize -add -a weights     -te -180 -90 180 90 -tr 0.25 0.25 -ot Float64
 gdalwarp -oo VALUES=MEAN -t_srs EPSG:3031 -te -5e6 -5e6 5e6 5e6 -tr 5000 5000 $f polar.tif
 ```
 
+### Rasterizing a region
+
+`gdal_rasterize -te` sets the output grid only. It does not filter the input,
+so every bin in the file is read, however small the box. To read only the
+region, wrap the layer in an [OGR VRT](https://gdal.org/en/stable/drivers/vector/vrt.html)
+with a `SrcRegion`, which becomes the spatial filter:
+
+```sh
+cat > region.vrt <<EOF
+<OGRVRTDataSource>
+  <OGRVRTLayer name="$l">
+    <SrcDataSource>$f</SrcDataSource>
+    <SrcRegion>POLYGON((90 -68,130 -68,130 -55,90 -55,90 -68))</SrcRegion>
+  </OGRVRTLayer>
+</OGRVRTDataSource>
+EOF
+gdal_rasterize -add -a weights -te 90 -68 130 -55 -tr 0.25 0.25 -ot Float64 region.vrt weights.tif
+```
+
+For one day of Aqua (1.2 million bins) and this box, that took 0.15 s in place
+of 1.9 s, with the same raster (GDAL 3.14.0beta2, local file). `ogr2ogr -spat`
+sets the filter itself.
+
 ### Which one to grid with
 
 - To **accumulate**, rasterize the points: each bin goes into exactly one
