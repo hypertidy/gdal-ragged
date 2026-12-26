@@ -1,0 +1,4 @@
+build/
+.Rproj.user
+.Rhistory
+*.Rproj

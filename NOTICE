@@ -1,0 +1,8 @@
+gdal-ragged
+Copyright 2026 Michael Sumner
+
+A GDAL plugin for ragged-row tables of grid cells.
+
+tests/data/S2008001.L3b_DAY_RRS.nc is a cut-down SeaWiFS level 3 binned file
+from the NASA Ocean Biology Processing Group, as shipped in the tidync R
+package.
