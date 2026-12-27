@@ -79,6 +79,32 @@ For one day of Aqua (1.2 million bins) and this box, that took 0.15 s in place
 of 1.9 s, with the same raster (GDAL 3.14.0beta2, local file). `ogr2ogr -spat`
 sets the filter itself.
 
+### The same table as Parquet
+
+Without geometry, a file is a plain table, and converts to Parquet as one:
+
+```sh
+gdal vector convert --oo GEOMETRY=NONE AQUA_MODIS.20261224.L3b.DAY.RRS.NRT.nc day.parquet
+```
+
+[ausantarctic/oceancolour-l3bin](https://source.coop/ausantarctic/oceancolour-l3bin)
+on source.coop holds that table for MODIS Aqua, one file per day, with a
+`date` column added. It reads over the web with GDAL's Parquet driver, and
+needs no plugin. Rows are in bin order, so a range of `bin_num` (a band of
+latitude) reads only part of the file:
+
+```sh
+f=/vsicurl/https://data.source.coop/ausantarctic/oceancolour-l3bin/modis-aqua/data/year=2026/2026-12-24.parquet
+gdal vector info $f
+gdal vector info --features $f \
+  --sql 'SELECT bin_num, Rrs_443_sum / weights AS rrs_443 FROM "2026-12-24" WHERE bin_num BETWEEN 1079000 AND 1079720'
+```
+
+For that day the two tables are identical: 1,194,263 rows and all 29 columns
+of the NASA file. The Parquet table has bin numbers only. Turning them into
+places is what this driver does for NASA's files, and it does not yet do it
+for the Parquet ones.
+
 ### Which one to grid with
 
 - To **accumulate**, rasterize the points: each bin goes into exactly one
